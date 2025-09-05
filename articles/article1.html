@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AREA OF MIEMIE</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Google字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5', // 深紫色作为主色调
+                        secondary: '#EC4899', // 粉色作为辅助色
+                        neutral: {
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            800: '#1F2937',
+                            900: '#111827'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-custom {
+                background-image: linear-gradient(135deg, #4F46E5 0%, #EC4899 100%);
+            }
+        }
+    </style>
+    <!-- 引入自定义CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="font-sans bg-neutral-100 text-neutral-800">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-center">
+            <img src="/images/sheep-tag.svg" alt="绵羊标签" class="w-16 h-16">
+        </div>
+        <div class="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="../index.html" class="flex items-center space-x-2">
+                <div class="h-10 w-10 rounded-full bg-gradient-custom flex items-center justify-center text-white font-serif font-bold text-xl">
+                    =,=
+                </div>
+                <span class="text-xl md:text-2xl font-serif font-bold text-neutral-900">miemie的博客</span>
+            </a>
+            
+            <!-- 桌面导航菜单 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="../index.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">首页</a>
+                <a href="../articles.html" class="text-primary font-medium hover:text-primary/80 transition-colors">文章</a>
+                <a href="../categories.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">分类</a>
+                <a href="../about.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">关于我</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-button" class="md:hidden text-neutral-800 hover:text-primary">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-200">
+            <div class="container mx-auto px-4 py-2">
+                <a href="../index.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">首页</a>
+                <a href="../articles.html" class="block py-3 text-primary font-medium">文章</a>
+                <a href="../categories.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">分类</a>
+                <a href="../about.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">关于我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 文章内容区域 -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- 文章头部信息 -->
+            <div class="mb-10">
+                <div class="flex items-center space-x-2 mb-3">
+                    <span class="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">生活随笔</span>
+                    <span class="text-neutral-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2025-09-01</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-serif font-bold text-neutral-900 mb-6">我的编程学习之路</h1>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/seed/author/40/40" alt="作者头像" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <p class="font-medium text-neutral-900">miemie</p>
+                            <p class="text-sm text-neutral-500">后端开发者 | 技术爱好者</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-heart-o text-xl"></i>
+                        </button>
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-bookmark-o text-xl"></i>
+                        </button>
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-share-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 文章封面图 -->
+            <div class="mb-10">
+                <img src="https://picsum.photos/seed/post1/1200/600" alt="文章封面图" class="w-full h-auto rounded-xl shadow-md">
+            </div>
+            
+            <!-- 文章正文 -->
+            <article class="prose prose-lg max-w-none mb-12 text-neutral-800 article-content">
+                <p>Java是一门广泛应用于企业级开发的编程语言，本文将带你从零开始搭建Java开发环境，并编写你的第一个Java程序。无论你是编程新手还是想转行后端开发，这篇入门指南都能帮助你快速上手。</p>
+                
+                <h2>一、为什么选择Java</h2>
+                <p>Java具有跨平台性、面向对象、稳定性强等特点，广泛应用于企业级应用开发、Android移动开发、大数据处理等领域。其"一次编写，到处运行"(Write Once, Run Anywhere)的特性使其成为后端开发的首选语言之一。</p>
+                <p>随着学习的深入，我发现编程不仅是一种技能，更是一种解决问题的思维方式。它让我学会了如何将复杂的问题分解成小的、可解决的部分，如何用逻辑清晰的方式表达自己的想法。这些能力不仅在编程中有用，在生活的其他方面也同样适用。</p>
+                
+                <h2>二、Java开发环境搭建</h2>
+                <h3>1. 安装JDK</h3><p>JDK(Java Development Kit)是Java开发的基础，包含了编译器、运行时环境和工具库。推荐安装JDK 11或17(长期支持版本)：</p><ol class="list-decimal pl-6 mb-4 space-y-2"><li>访问Oracle官网或OpenJDK网站下载对应系统的JDK安装包</li><li>按照安装向导完成安装</li><li>配置环境变量：设置JAVA_HOME指向JDK安装目录，并将%JAVA_HOME%\bin添加到PATH</li></ol><h3>2. 验证安装</h3><p>打开命令行工具，输入以下命令验证安装是否成功：</p><pre class="bg-neutral-100 p-3 rounded-md mb-4"><code>java -version</code></pre><p>如果显示JDK版本信息，则说明安装成功。</p>
+                
+                <h3>1. 从基础开始，循序渐进</h3>
+                <p>编程就像盖房子，基础非常重要。我建议初学者从最基础的编程语言开始学起，比如HTML、CSS和JavaScript，掌握好这些基础知识后，再去学习框架和工具。</p>
+                <p>我记得自己刚开始学习JavaScript的时候，对变量、函数、循环这些概念理解得不是很透彻，导致在写代码的时候经常出错。后来我花了大量的时间去巩固这些基础知识，再回头看之前的问题，就变得容易多了。</p>
+                
+                <h3>2. 多动手实践，少看视频</h3>
+                <p>编程是一门实践性很强的学科，光看视频和教程是远远不够的。我建议大家在学习的过程中，一定要多动手写代码，哪怕是照着教程上的例子敲一遍，也比只看不动手要好得多。</p>
+                <p>我刚开始学习编程的时候，也是喜欢看视频教程，觉得跟着老师的思路走很轻松。但是后来发现，自己独立写代码的时候，总是会遇到各种问题。从那以后，我就改变了学习方法，看完一个知识点后，马上动手实践，直到自己能够独立完成一个小项目。</p>
+                
+                <h3>3. 遇到问题不要轻易放弃</h3>
+                <p>在编程的过程中，遇到问题是很正常的事情。当你遇到一个解决不了的问题时，不要轻易放弃，可以尝试以下几种方法：</p>
+                <h3>2. 编译和运行</h3><p>打开命令行，进入文件所在目录，执行以下命令编译：</p><pre class="bg-neutral-100 p-3 rounded-md mb-4"><code>javac HelloWorld.java</code></pre><p>编译成功后会生成HelloWorld.class字节码文件，然后运行：</p><pre class="bg-neutral-100 p-3 rounded-md mb-4"><code>java HelloWorld</code></pre><p>如果一切正常，你将看到输出：<strong>Hello, Java World!</strong></p>
+                <p>我记得自己在学习React的时候，曾经被一个状态管理的问题困扰了很久。我查阅了大量的资料，看了很多教程，甚至在Stack Overflow上提问，最终才找到了解决方法。这个过程虽然很痛苦，但是解决问题后的那种成就感是无法用言语形容的。</p>
+                
+                <h3>4. 参与开源项目，积累实战经验</h3>
+                <p>当你掌握了一定的编程基础后，可以尝试参与一些开源项目。通过参与开源项目，你不仅可以学习到其他开发者的优秀代码和编程思想，还可以积累实战经验，提高自己的编程水平。</p>
+                <p>我第一次参与开源项目是在GitHub上，当时我找到了一个自己感兴趣的项目，然后尝试着修复其中的一个小bug。虽然过程很艰难，但是当我的Pull Request被合并的时候，那种喜悦的心情至今难忘。</p>
+                
+                <h2>三、编写第一个Java程序</h2>
+                <h3>1. 创建Java源文件</h3><p>使用文本编辑器或IDE创建一个名为HelloWorld.java的文件，内容如下：</p><pre class="bg-neutral-100 p-3 rounded-md mb-4"><code>public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java World!");
+    }
+}</code></pre><p>注意：文件名必须与类名一致，且扩展名为.java。</p>
+                <p>这个博客系统主要包含以下几个功能：</p>
+                <ul>
+                    <li>用户注册和登录</li>
+                    <li>文章发布和编辑</li>
+                    <li>评论功能</li>
+                    <li>标签和分类</li>
+                </ul>
+                <p>在开发这个项目的过程中，我遇到了很多问题，比如数据库设计、用户认证、页面布局等等。但是通过不断地学习和实践，我最终还是完成了这个项目。现在回头看看，虽然这个项目还有很多不足的地方，但是它对我的编程能力的提升起到了很大的作用。</p>
+                
+                <h2>学习编程的心得和体会</h2>
+                <p>通过这段时间的学习，我对编程有了一些自己的心得和体会：</p>
+                
+                <h3>1. 编程是一个不断学习的过程</h3>
+                <p>编程技术更新换代非常快，今天流行的框架和工具，明天可能就被淘汰了。所以作为一名程序员，必须保持持续学习的态度，不断地更新自己的知识体系。</p>
+                
+                <h3>2. 不要害怕犯错</h3>
+                <p>在编程的过程中，犯错是很正常的事情。不要因为害怕犯错而不敢尝试新的东西。相反，我们应该从错误中学习，不断地改进自己的代码。</p>
+                
+                <h3>3. 学会使用搜索引擎和文档</h3>
+                <p>作为一名程序员，搜索引擎和文档是我们最好的老师。当我们遇到问题的时候，首先应该想到的是查阅文档或者在搜索引擎上搜索相关的信息。</p>
+                
+                <h3>4. 注重代码质量</h3>
+                <p>写出能运行的代码很容易，但是写出高质量的代码却很难。我们应该注重代码的可读性、可维护性和可扩展性，遵循良好的编程规范和设计模式。</p>
+                
+                <h3>5. 与其他开发者交流和分享</h3>
+                <p>编程不是一个人的事情，与其他开发者交流和分享可以让我们学到很多新的知识和技能。我们可以通过参加技术会议、加入技术社区、写博客等方式与其他开发者交流和分享。</p>
+                
+                <h2>给初学者的建议</h2>
+                <p>最后，我想给正在学习编程的初学者一些建议：</p>
+                
+                <ul>
+                    <li>选择一门适合自己的编程语言开始学习</li>
+                    <li>制定一个合理的学习计划，不要急于求成</li>
+                    <li>多动手实践，从简单的项目开始做起</li>
+                    <li>遇到问题不要轻易放弃，要善于利用各种资源</li>
+                    <li>与其他开发者交流和分享，不断提高自己</li>
+                </ul>
+                
+                <p>学习编程是一个漫长而又充满挑战的过程，但是只要你有足够的耐心和毅力，相信你一定能够成为一名优秀的程序员。</p>
+                
+                <p>希望我的分享能够对大家有所帮助。如果你有任何问题或者建议，欢迎在评论区留言讨论。</p>
+            </article>
+            
+            <!-- 文章标签 -->
+            <div class="mb-12">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-neutral-600">标签：</span>
+                    <a href="../tag1.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        编程学习
+                    </a>
+                    <a href="../tag2.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        学习方法
+                    </a>
+                    <a href="../tag3.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        个人成长
+                    </a>
+                    <a href="../tag4.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        程序员
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 文章导航 -->
+            <div class="mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="article2.html" class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex items-center">
+                        <i class="fa fa-angle-left text-xl text-neutral-400 mr-3"></i>
+                        <div>
+                            <p class="text-sm text-neutral-500">上一篇</p>
+                            <p class="font-medium text-neutral-800">后端性能优化实战</p>
+                        </div>
+                    </a>
+                    <a href="article3.html" class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex items-center justify-end">
+                        <div class="text-right">
+                            <p class="text-sm text-neutral-500">下一篇</p>
+                            <p class="font-medium text-neutral-800">《代码整洁之道》读后感</p>
+                        </div>
+                        <i class="fa fa-angle-right text-xl text-neutral-400 ml-3"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 作者信息 -->
+            <div class="mb-12 bg-white p-6 rounded-xl shadow-md">
+                <div class="flex flex-col md:flex-row items-center md:items-start">
+                    <img src="https://picsum.photos/seed/author/80/80" alt="作者头像" class="w-20 h-20 rounded-full mr-4 mb-4 md:mb-0">
+                    <div>
+                        <h3 class="text-xl font-serif font-bold mb-2">miemie</h3>
+                        <p class="text-neutral-600 mb-4">后端开发者 | 技术爱好者 | 终身学习者</p>
+                        <p class="text-neutral-700 mb-4">热爱编程和分享，热衷于探索新技术，解决实际问题，并将经验和思考记录下来分享给大家。</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-github"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weibo"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 评论区 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-serif font-bold text-neutral-900 mb-6">评论区</h2>
+                
+                <!-- 评论输入框 -->
+                <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+                    <h3 class="text-lg font-bold mb-4">发表评论</h3>
+                    <form>
+                        <div class="mb-4">
+                            <textarea class="w-full p-4 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" rows="4" placeholder="写下你的评论..."></textarea>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <input type="text" class="px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64" placeholder="你的昵称">
+                                <input type="email" class="px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64" placeholder="你的邮箱">
+                            </div>
+                            <button type="submit" class="px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/80 transition-colors">
+                                发表评论
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- 评论列表 -->
+                <div class="space-y-6">
+                    <!-- 评论1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-start mb-4">
+                            <img src="https://picsum.photos/seed/user1/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="flex items-center">
+                                    <h4 class="font-bold mr-2">张三</h4>
+                                    <span class="text-neutral-500 text-sm">2025-09-02</span>
+                                </div>
+                                <p class="text-neutral-700 mt-2">非常感谢分享！我也是一名编程初学者，你的经验对我很有帮助。我现在正在学习JavaScript，确实感觉基础很重要，我会按照你说的方法继续努力的。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o mr-1"></i> 点赞 (12)
+                            </button>
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-reply mr-1"></i> 回复
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 评论2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-start mb-4">
+                            <img src="https://picsum.photos/seed/user2/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="flex items-center">
+                                    <h4 class="font-bold mr-2">李四</h4>
+                                    <span class="text-neutral-500 text-sm">2025-09-03</span>
+                                </div>
+                                <p class="text-neutral-700 mt-2">写得很好！我特别认同你说的"多动手实践，少看视频"这一点。我之前就是看了很多视频，但是自己动手写代码的时候还是会遇到很多问题。后来我改变了学习方法，效果确实好了很多。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o mr-1"></i> 点赞 (8)
+                            </button>
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-reply mr-1"></i> 回复
+                            </button>
+                        </div>
+                        
+                        <!-- 回复 -->
+                        <div class="mt-4 pl-6 border-l-2 border-neutral-200">
+                            <div class="flex items-start mb-4">
+                                <img src="https://picsum.photos/seed/author/40/40" alt="作者头像" class="w-8 h-8 rounded-full mr-2">
+                                <div>
+                                    <div class="flex items-center">
+                                        <h4 class="font-bold mr-2">miemie <span class="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded">作者</span></h4>
+                                        <span class="text-neutral-500 text-sm">2025-09-04</span>
+                                    </div>
+                                    <p class="text-neutral-700 mt-2">谢谢你的认同！确实，编程是一门实践性很强的学科，只有多动手，才能真正掌握。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fa fa-heart-o mr-1"></i> 点赞 (3)
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fa fa-reply mr-1"></i> 回复
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 加载更多评论 -->
+                <div class="text-center mt-8">
+                    <button class="px-6 py-2 bg-white border border-neutral-300 rounded-lg text-neutral-700 font-medium hover:bg-neutral-50 transition-colors">
+                        加载更多评论
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 相关推荐 -->
+    <section class="bg-neutral-50 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-serif font-bold text-neutral-900 mb-8">相关推荐</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 推荐文章1 -->
+                <a href="article2.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post2/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">后端性能优化实战</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">网站性能直接影响用户体验和SEO排名。本文从资源加载、代码优化、缓存策略等方面，分享我在实际项目中使用的后端性能优化技巧和最佳实践。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-08-25</span>
+                    </div>
+                </a>
+                
+                <!-- 推荐文章2 -->
+                <a href="article3.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post3/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">《代码整洁之道》读后感</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">阅读《代码整洁之道》让我对编程有了新的认识。本文总结了书中的核心观点，并结合自己的编程经验，探讨如何写出高质量、易维护的代码。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-08-18</span>
+                    </div>
+                </a>
+                
+                <!-- 推荐文章3 -->
+                <a href="article4.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post4/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">如何高效学习新技术</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">在技术快速发展的今天，如何高效地学习新技术成为了每个开发者必须面对的问题。本文分享我在学习新技术过程中总结的一些方法和技巧。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-08-10</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-neutral-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="h-10 w-10 rounded-full bg-gradient-custom flex items-center justify-center text-white font-serif font-bold text-xl">
+                            =,=
+                        </div>
+                        <span class="text-xl font-serif font-bold">miemie's blog</span>
+                    </div>
+                    <p class="text-neutral-400 mb-6">
+                        Trying to be better
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="../index.html" class="text-neutral-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="../articles.html" class="text-neutral-400 hover:text-white transition-colors">文章</a></li>
+                        <li><a href="../categories.html" class="text-neutral-400 hover:text-white transition-colors">分类</a></li>
+                        <li><a href="../tags.html" class="text-neutral-400 hover:text-white transition-colors">标签</a></li>
+                        <li><a href="../about.html" class="text-neutral-400 hover:text-white transition-colors">关于我</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">热门分类</h3>
+                    <ul class="space-y-3">
+                        <li><a href="../category1.html" class="text-neutral-400 hover:text-white transition-colors">技术分享 (24)</a></li>
+                        <li><a href="../category2.html" class="text-neutral-400 hover:text-white transition-colors">读书笔记 (18)</a></li>
+                        <li><a href="../category3.html" class="text-neutral-400 hover:text-white transition-colors">生活随笔 (32)</a></li>
+                        <li><a href="../category4.html" class="text-neutral-400 hover:text-white transition-colors">学习方法 (15)</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">订阅博客</h3>
+                    <p class="text-neutral-400 mb-4">
+                        输入您的邮箱，订阅我的博客更新
+                    </p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 bg-neutral-800 text-white rounded-l-full focus:outline-none focus:ring-2 focus:ring-primary w-full">
+                            <button type="submit" class="px-4 py-2 bg-primary text-white rounded-r-full hover:bg-primary/80 transition-colors">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="text-neutral-500 text-sm">
+                        我们尊重您的隐私，绝不会泄露您的信息
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-neutral-500 text-sm mb-4 md:mb-0">
+                        &copy; 2025 miemie的博客. 保留所有权利.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="../privacy.html" class="text-neutral-500 text-sm hover:text-neutral-400 transition-colors">隐私政策</a>
+                        <a href="../terms.html" class="text-neutral-500 text-sm hover:text-neutral-400 transition-colors">使用条款</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/80">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- 引入自定义JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESSAYS BY MIEMIE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#EC4899',
+                        neutral: {
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            500: '#6B7280',
+                            700: '#374151',
+                            800: '#1F2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Georgia', 'Cambria', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow-sm {
+                text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            }
+            .transition-navbar {
+                transition: background-color 0.3s, padding 0.3s, box-shadow 0.3s;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-neutral-100 text-neutral-800">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-center">
+            <img src="/images/sheep-tag.svg" alt="绵羊标签" class="w-16 h-16">
+        </div>
+        <div class="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center space-x-2">
+                <span class="text-primary text-2xl font-serif font-bold">miemie</span>
+            </a>
+
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-neutral-700 hover:text-primary transition-colors font-medium">首页</a>
+                <a href="articles/index.html" class="text-neutral-700 hover:text-primary transition-colors font-medium">文章</a>
+                <a href="category.html" class="text-primary font-medium">分类</a>
+                <a href="about.html" class="text-neutral-700 hover:text-primary transition-colors font-medium">关于我</a>
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-neutral-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-neutral-200 shadow-lg">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="index.html" class="text-neutral-700 hover:text-primary transition-colors py-2 font-medium">首页</a>
+                <a href="articles/index.html" class="text-neutral-700 hover:text-primary transition-colors py-2 font-medium">文章</a>
+                <a href="category.html" class="text-primary py-2 font-medium">分类</a>
+                <a href="about.html" class="text-neutral-700 hover:text-primary transition-colors py-2 font-medium">关于我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto px-4 py-8 md:py-12">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl md:text-4xl font-serif font-bold text-neutral-900 mb-8 text-center">文章分类</h1>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden mb-12">
+                <div class="p-6">
+                    <h2 class="text-2xl font-bold mb-6 text-neutral-800">后端开发</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-4 pb-4 border-b border-neutral-100 last:border-0 last:pb-0">
+                            <div class="flex-shrink-0 w-20 h-20 bg-neutral-100 rounded-lg overflow-hidden">
+                                <img src="https://picsum.photos/id/0/200/200" alt="Java基础入门" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1 hover:text-primary transition-colors">
+                                    <a href="articles/article1.html">Java基础入门：环境搭建与第一个程序</a>
+                                </h3>
+                                <p class="text-neutral-600 mb-2 line-clamp-2">详细介绍Java开发环境的搭建步骤，从JDK安装到第一个Hello World程序的编写，适合零基础入门。</p>
+                                <div class="text-sm text-neutral-500">发布日期: 2025-08-25</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-4 pb-4 border-b border-neutral-100 last:border-0 last:pb-0">
+                            <div class="flex-shrink-0 w-20 h-20 bg-neutral-100 rounded-lg overflow-hidden">
+                                <img src="https://picsum.photos/id/180/200/200" alt="Java面向对象编程" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1 hover:text-primary transition-colors">
+                                    <a href="articles/article2.html">Java面向对象编程：类与对象</a>
+                                </h3>
+                                <p class="text-neutral-600 mb-2 line-clamp-2">深入理解Java面向对象编程思想，掌握类、对象、继承、多态等核心概念及其实际应用。</p>
+                                <div class="text-sm text-neutral-500">发布日期: 2025-08-26</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-4 pb-4 border-b border-neutral-100 last:border-0 last:pb-0">
+                            <div class="flex-shrink-0 w-20 h-20 bg-neutral-100 rounded-lg overflow-hidden">
+                                <img src="https://picsum.photos/id/160/200/200" alt="Java集合框架" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1 hover:text-primary transition-colors">
+                                    <a href="articles/article3.html">Java集合框架详解：ArrayList与HashMap</a>
+                                </h3>
+                                <p class="text-neutral-600 mb-2 line-clamp-2">全面解析Java集合框架体系，重点讲解ArrayList和HashMap的实现原理及使用场景。</p>
+                                <div class="text-sm text-neutral-500">发布日期: 2025-08-27</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-2xl font-bold mb-6 text-neutral-800">编程工具</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-4 pb-4 border-b border-neutral-100 last:border-0 last:pb-0">
+                            <div class="flex-shrink-0 w-20 h-20 bg-neutral-100 rounded-lg overflow-hidden">
+                                <img src="https://picsum.photos/id/0/200/200" alt="IntelliJ IDEA使用技巧" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1 hover:text-primary transition-colors">
+                                    <a href="articles/article4.html">IntelliJ IDEA使用技巧：提高Java开发效率</a>
+                                </h3>
+                                <p class="text-neutral-600 mb-2 line-clamp-2">分享IntelliJ IDEA的实用快捷键和插件，帮助Java开发者提升日常开发效率。</p>
+                                <div class="text-sm text-neutral-500">发布日期: 2025-08-28</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-neutral-200 py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="text-primary text-2xl font-serif font-bold">miemie</a>
+                    <p class="text-neutral-500 mt-2">专注后端开发技术分享</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors text-xl">
+                        <i class="fa fa-github"></i>
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors text-xl">
+                        <i class="fa fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors text-xl">
+                        <i class="fa fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-neutral-200 mt-6 pt-6 text-center text-neutral-500 text-sm">
+                <p>&copy; 2025 miemie's Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

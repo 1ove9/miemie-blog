@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java集合框架详解：ArrayList与LinkedList - miemie的个人博客</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Google字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5', // 深紫色作为主色调
+                        secondary: '#EC4899', // 粉色作为辅助色
+                        neutral: {
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            800: '#1F2937',
+                            900: '#111827'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-custom {
+                background-image: linear-gradient(135deg, #4F46E5 0%, #EC4899 100%);
+            }
+        }
+    </style>
+    <!-- 引入自定义CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="font-sans bg-neutral-100 text-neutral-800">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-center">
+            <img src="/images/sheep-tag.svg" alt="绵羊标签" class="w-16 h-16">
+        </div>
+        <div class="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="../index.html" class="flex items-center space-x-2">
+                <div class="h-10 w-10 rounded-full bg-gradient-custom flex items-center justify-center text-white font-serif font-bold text-xl">
+                    =，=
+                </div>
+                <span class="text-xl md:text-2xl font-serif font-bold text-neutral-900">miemie的博客</span>
+            </a>
+            
+            <!-- 桌面导航菜单 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="../index.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">首页</a>
+                <a href="../articles.html" class="text-primary font-medium hover:text-primary/80 transition-colors">文章</a>
+                <a href="../categories.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">分类</a>
+                <a href="../about.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">关于我</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-button" class="md:hidden text-neutral-800 hover:text-primary">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-200">
+            <div class="container mx-auto px-4 py-2">
+                <a href="../index.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">首页</a>
+                <a href="../articles.html" class="block py-3 text-primary font-medium">文章</a>
+                <a href="../categories.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">分类</a>
+                <a href="../about.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">关于我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 文章内容区域 -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- 文章头部信息 -->
+            <div class="mb-10">
+                <div class="flex items-center space-x-2 mb-3">
+                    <span class="px-3 py-1 bg-secondary/10 text-secondary text-xs font-medium rounded-full">技术分享</span>
+                    <span class="text-neutral-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2025-08-25</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-serif font-bold text-neutral-900 mb-6">Java集合框架详解：ArrayList与LinkedList</h1>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/seed/author/40/40" alt="作者头像" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <p class="font-medium text-neutral-900">miemie</p>
+                            <p class="text-sm text-neutral-500">后端开发者 | 技术爱好者</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-heart-o text-xl"></i>
+                        </button>
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-bookmark-o text-xl"></i>
+                        </button>
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-share-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 文章封面图 -->
+            <div class="mb-10">
+                <img src="https://picsum.photos/seed/post2/1200/600" alt="文章封面图" class="w-full h-auto rounded-xl shadow-md">
+            </div>
+            
+            <!-- 文章正文 -->
+            <article class="prose prose-lg max-w-none mb-12 text-neutral-800 article-content">
+                <p>Java集合框架是Java开发中处理数据集合的基础，提供了一套性能优良、使用方便的数据结构和算法。本文将深入解析最常用的两种List实现——ArrayList和LinkedList，包括它们的内部实现原理、性能特点及适用场景，帮助你在实际开发中做出正确选择。</p>
+                
+                <h2>一、Java集合框架概述</h2>
+                <p>Java集合框架位于java.util包下，主要提供了三大类容器：</p>
+                
+                <ul>
+                    <li><strong>List</strong>：有序可重复的集合，如ArrayList、LinkedList</li>
+                    <li><strong>Set</strong>：无序不可重复的集合，如HashSet、TreeSet</li>
+                    <li><strong>Map</strong>：键值对映射集合，如HashMap、TreeMap</li>
+                </ul>
+                <p>本文重点讨论List接口的两个实现类：ArrayList和LinkedList。</p>
+                
+                <h2>二、ArrayList实现原理</h2>
+                
+                <h3>1. 底层数据结构</h3>
+                <p>ArrayList基于动态数组实现，默认初始容量为10，当元素数量超过当前容量时，会自动扩容为原来的1.5倍。</p>
+                <pre class="bg-neutral-100 p-4 rounded-md overflow-x-auto mb-4"><code>// ArrayList内部简化实现
+public class ArrayList<E> {
+    private Object[] elementData; // 存储元素的数组
+    private int size; // 当前元素数量
+    private static final int DEFAULT_CAPACITY = 10; // 默认初始容量
+    
+    // 添加元素
+    public boolean add(E e) {
+        ensureCapacityInternal(size + 1); // 确保容量足够
+        elementData[size++] = e;
+        return true;
+    }
+    
+    // 扩容逻辑
+    private void ensureCapacityInternal(int minCapacity) {
+        if (elementData == DEFAULTCAPACITY_EMPTY_ELEMENTDATA) {
+            minCapacity = Math.max(DEFAULT_CAPACITY, minCapacity);
+        }
+        ensureExplicitCapacity(minCapacity);
+    }
+}</code></pre>
+                
+                <h4>（1）选择合适的图片格式</h4>
+                <p>不同的图片格式有不同的特点，我们应该根据图片的内容选择合适的格式：</p>
+                <ul>
+                    <li><strong>JPEG</strong>：适合照片和复杂的图像，支持有损压缩。</li>
+                    <li><strong>PNG</strong>：适合需要透明背景的图像，支持无损压缩。</li>
+                    <li><strong>WebP</strong>：由Google开发的现代图像格式，压缩率高，支持有损和无损压缩，但IE浏览器不支持。</li>
+                    <li><strong>SVG</strong>：适合图标和简单的图形，文件体积小，支持缩放而不失真。</li>
+                    <li><strong>AVIF</strong>：一种新兴的图像格式，压缩率比WebP更高，但浏览器支持还不完全。</li>
+                </ul>
+                
+                <h4>（2）压缩图片</h4>
+                <p>我们可以使用各种工具来压缩图片，减小文件体积，而不影响视觉质量。一些常用的图片压缩工具包括：</p>
+                <ul>
+                    <li><strong>TinyPNG/TinyJPG</strong>：在线图片压缩工具，支持PNG和JPEG格式。</li>
+                    <li><strong>Squoosh</strong>：Google开发的在线图片压缩工具，支持多种格式。</li>
+                    <li><strong>ImageOptim</strong>：Mac上的图片压缩应用程序。</li>
+                    <li><strong>Sharp</strong>：Node.js库，可用于自动化图片处理和压缩。</li>
+                </ul>
+                
+                <h4>（3）使用响应式图片</h4>
+                <p>我们可以使用HTML的<code>&lt;img&gt;</code>标签的<code>srcset</code>和<code>sizes</code>属性，或者<code>&lt;picture&gt;</code>元素来为不同屏幕尺寸提供不同大小的图片。</p>
+                
+                <pre><code>&lt;!-- 使用srcset和sizes --&gt;
+&lt;img 
+    src="small.jpg" 
+    srcset="small.jpg 600w, medium.jpg 1200w, large.jpg 2400w" 
+    sizes="(max-width: 600px) 600px, (max-width: 1200px) 1200px, 2400px" 
+    alt="响应式图片"
+&gt;
+
+&lt;!-- 使用picture元素 --&gt;
+&lt;picture&gt;
+    &lt;source media="(max-width: 600px)" srcset="small.jpg"&gt;
+    &lt;source media="(max-width: 1200px)" srcset="medium.jpg"&gt;
+    &lt;img src="large.jpg" alt="响应式图片"&gt;
+&lt;/picture&gt;</code></pre>
+                
+                <h4>（4）延迟加载图片</h4>
+                <p>延迟加载（Lazy Loading）是指在用户滚动到图片位置之前不加载图片。我们可以使用HTML的<code>loading="lazy"</code>属性，或者使用JavaScript库来实现延迟加载。</p>
+                
+                <pre><code>&lt;!-- 使用HTML的loading属性 --&gt;
+&lt;img src="image.jpg" alt="延迟加载图片" loading="lazy"&gt;</code></pre>
+                
+                <h3>2. CSS优化</h3>
+                
+                <h4>（1）减少CSS文件大小</h4>
+                <ul>
+                    <li>删除未使用的CSS代码</li>
+                    <li>使用CSS压缩工具，如CSSNano、CleanCSS等</li>
+                    <li>避免使用CSS表达式</li>
+                    <li>使用CSS变量复用样式</li>
+                </ul>
+                
+                <h4>（2）优化CSS选择器</h4>
+                <ul>
+                    <li>使用简单的选择器（ID、类名）</li>
+                    <li>避免使用通配符选择器（*）</li>
+                    <li>避免使用复杂的后代选择器</li>
+                    <li>将频繁使用的样式放在样式表的前面</li>
+                </ul>
+                
+                <h4>（3）关键CSS内联</h4>
+                <p>将首屏所需的CSS内联到HTML中，可以减少HTTP请求，并使页面更快地渲染。</p>
+                
+                <h3>3. JavaScript优化</h3>
+                
+                <h4>（1）减少JavaScript文件大小</h4>
+                <ul>
+                    <li>使用代码压缩工具，如UglifyJS、Terser等</li>
+                    <li>删除未使用的代码</li>
+                    <li>使用代码分割（Code Splitting）</li>
+                    <li>使用Tree Shaking删除未使用的模块</li>
+                </ul>
+                
+                <h4>（2）优化JavaScript执行</h4>
+                <ul>
+                    <li>减少DOM操作</li>
+                    <li>使用事件委托</li>
+                    <li>避免使用eval()</li>
+                    <li>使用requestAnimationFrame进行动画</li>
+                    <li>使用Web Workers处理复杂计算</li>
+                </ul>
+                
+                <h4>（3）异步加载JavaScript</h4>
+                <p>使用<code>async</code>或<code>defer</code>属性来异步加载JavaScript文件，避免阻塞页面渲染。</p>
+                
+                <pre><code>&lt;!-- async属性：脚本会在下载完成后立即执行，不会按照顺序 --&gt;
+&lt;script src="script1.js" async&gt;&lt;/script&gt;
+
+&lt;!-- defer属性：脚本会在HTML解析完成后、DOMContentLoaded事件触发前执行，按照顺序 --&gt;
+&lt;script src="script2.js" defer&gt;&lt;/script&gt;</code></pre>
+                
+                <h2>三、缓存策略</h2>
+                <p>缓存是提高网站性能的有效方法，可以减少服务器请求和带宽使用。</p>
+                
+                <h3>1. HTTP缓存</h3>
+                <ul>
+                    <li><strong>强缓存</strong>：使用Cache-Control和Expires响应头来指定资源的缓存时间。</li>
+                    <li><strong>协商缓存</strong>：使用ETag和Last-Modified响应头来验证资源是否发生变化。</li>
+                </ul>
+                
+                <h3>2. 资源版本控制</h3>
+                <p>为静态资源添加版本号或哈希值，可以在资源更新时强制浏览器重新下载。</p>
+                
+                <pre><code>&lt;link rel="stylesheet" href="style.css?v=1.0.0"&gt;
+&lt;script src="app.js?v=1.0.0"&gt;&lt;/script&gt;</code></pre>
+                
+                <h3>3. 本地存储</h3>
+                <p>使用localStorage、sessionStorage或IndexedDB来存储频繁使用的数据，减少服务器请求。</p>
+                
+                <h2>四、网络优化</h2>
+                
+                <h3>1. 使用CDN</h3>
+                <p>内容分发网络（CDN）可以将静态资源缓存到离用户最近的服务器上，减少网络延迟和带宽使用。</p>
+                
+                <h3>2. 启用HTTP/2或HTTP/3</h3>
+                <p>HTTP/2和HTTP/3协议相比HTTP/1.1有很多性能优势，如多路复用、头部压缩、二进制分帧等。</p>
+                
+                <h3>3. 压缩传输</h3>
+                <p>启用Gzip或Brotli压缩，可以减小传输数据的大小，提高加载速度。</p>
+                
+                <h2>五、代码优化</h2>
+                
+                <h3>1. 使用现代JavaScript特性</h3>
+                <p>使用ES6+的特性，如箭头函数、模板字符串、解构赋值等，可以使代码更简洁、更易读、更高效。</p>
+                
+                <h3>2. 避免内存泄漏</h3>
+                <ul>
+                    <li>及时清理定时器和事件监听器</li>
+                    <li>避免循环引用</li>
+                    <li>管理好闭包</li>
+                    <li>使用WeakMap和WeakSet来存储引用</li>
+                </ul>
+                
+                <h3>3. 使用虚拟DOM</h3>
+                <p>在React、Vue等框架中，虚拟DOM可以减少实际DOM操作，提高渲染性能。</p>
+                
+                <h2>六、性能监控和分析</h2>
+                <p>要优化网站性能，首先需要了解网站的当前性能状况。我们可以使用各种工具来监控和分析网站性能。</p>
+                
+                <h3>1. 浏览器开发工具</h3>
+                <ul>
+                    <li><strong>Chrome DevTools</strong>：Network面板可以查看资源加载时间和大小；Performance面板可以分析页面渲染性能；Lighthouse可以生成网站性能报告。</li>
+                    <li><strong>Firefox Developer Tools</strong>：Network Monitor和Performance面板可以分析网站性能。</li>
+                </ul>
+                
+                <h3>2. 在线性能测试工具</h3>
+                <ul>
+                    <li><strong>Google PageSpeed Insights</strong>：分析网站性能，并提供优化建议。</li>
+                    <li><strong>WebPageTest</strong>：提供详细的网站性能测试报告，包括加载时间、渲染时间、资源大小等。</li>
+                    <li><strong>GTmetrix</strong>：结合了Google PageSpeed Insights和WebPageTest的功能。</li>
+                    <li><strong>Chrome User Experience Report</strong>：提供实际用户的体验数据。</li>
+                </ul>
+                
+                <h2>七、实际项目案例</h2>
+                <p>下面分享一个我在实际项目中进行后端性能优化的案例。</p>
+                
+                <h3>项目背景</h3>
+                <p>这是一个电商网站，页面加载速度慢，用户体验不佳。主要问题包括：</p>
+                <ul>
+                    <li>图片资源过大，加载时间长</li>
+                    <li>JavaScript文件体积大，阻塞页面渲染</li>
+                    <li>CSS文件未优化，包含大量未使用的代码</li>
+                    <li>缺乏有效的缓存策略</li>
+                </ul>
+                
+                <h3>优化措施</h3>
+                
+                <h4>1. 图片优化</h4>
+                <ul>
+                    <li>将所有图片转换为WebP格式，减小文件体积约30%-50%</li>
+                    <li>为不同屏幕尺寸提供不同大小的图片</li>
+                    <li>实现图片延迟加载</li>
+                    <li>使用图片CDN服务</li>
+                </ul>
+                
+                <h4>2. JavaScript优化</h4>
+                <ul>
+                    <li>使用代码分割，将JavaScript文件拆分为多个小文件</li>
+                    <li>使用Tree Shaking删除未使用的代码</li>
+                    <li>将第三方库改为使用CDN加载</li>
+                    <li>使用异步加载非关键JavaScript</li>
+                </ul>
+                
+                <h4>3. CSS优化</h4>
+                <ul>
+                    <li>删除未使用的CSS代码</li>
+                    <li>将关键CSS内联到HTML中</li>
+                    <li>使用CSS压缩工具</li>
+                </ul>
+                
+                <h4>4. 缓存优化</h4>
+                <ul>
+                    <li>配置HTTP缓存策略，设置合理的缓存时间</li>
+                    <li>为静态资源添加版本号</li>
+                    <li>使用Service Worker实现离线缓存</li>
+                </ul>
+                
+                <h3>优化效果</h3>
+                <p>通过以上优化措施，网站性能得到了显著提升：</p>
+                <ul>
+                    <li>首屏加载时间从5.2秒减少到1.8秒，提升了65%</li>
+                    <li>页面完全加载时间从8.7秒减少到3.5秒，提升了60%</li>
+                    <li>页面大小从3.2MB减少到1.5MB，减少了53%</li>
+                    <li>用户停留时间增加了30%，跳出率降低了25%</li>
+                    <li>转化率提升了15%</li>
+                </ul>
+                
+                <h2>八、总结</h2>
+                <p>后端性能优化是一个持续的过程，需要我们不断地学习和实践。在优化过程中，我们应该根据网站的实际情况，选择合适的优化策略，并通过性能监控工具来验证优化效果。</p>
+                <p>记住，性能优化的最终目标是提高用户体验。我们应该在性能和功能之间找到平衡点，不要为了性能而牺牲用户体验。</p>
+                <p>希望本文分享的后端性能优化技巧和最佳实践能够帮助你优化你的网站，提升用户体验。如果你有任何问题或建议，欢迎在评论区留言讨论。</p>
+            </article>
+            
+            <!-- 文章标签 -->
+            <div class="mb-12">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-neutral-600">标签：</span>
+                    <a href="../tag1.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        后端开发
+                    </a>
+                    <a href="../tag2.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        性能优化
+                    </a>
+                    <a href="../tag3.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        JavaScript
+                    </a>
+                    <a href="../tag4.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        CSS
+                    </a>
+                    <a href="../tag5.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        Web性能
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 文章导航 -->
+            <div class="mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="article3.html" class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex items-center">
+                        <i class="fa fa-angle-left text-xl text-neutral-400 mr-3"></i>
+                        <div>
+                            <p class="text-sm text-neutral-500">上一篇</p>
+                            <p class="font-medium text-neutral-800">《代码整洁之道》读后感</p>
+                        </div>
+                    </a>
+                    <a href="article1.html" class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex items-center justify-end">
+                        <div class="text-right">
+                            <p class="text-sm text-neutral-500">下一篇</p>
+                            <p class="font-medium text-neutral-800">我的编程学习之路</p>
+                        </div>
+                        <i class="fa fa-angle-right text-xl text-neutral-400 ml-3"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 作者信息 -->
+            <div class="mb-12 bg-white p-6 rounded-xl shadow-md">
+                <div class="flex flex-col md:flex-row items-center md:items-start">
+                    <img src="https://picsum.photos/seed/author/80/80" alt="作者头像" class="w-20 h-20 rounded-full mr-4 mb-4 md:mb-0">
+                    <div>
+                        <h3 class="text-xl font-serif font-bold mb-2">miemie</h3>
+                        <p class="text-neutral-600 mb-4">后端开发者 | 技术爱好者 | 终身学习者</p>
+                        <p class="text-neutral-700 mb-4">热爱编程和分享，热衷于探索新技术，解决实际问题，并将经验和思考记录下来分享给大家。</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-github"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weibo"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 评论区 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-serif font-bold text-neutral-900 mb-6">评论区</h2>
+                
+                <!-- 评论输入框 -->
+                <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+                    <h3 class="text-lg font-bold mb-4">发表评论</h3>
+                    <form>
+                        <div class="mb-4">
+                            <textarea class="w-full p-4 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" rows="4" placeholder="写下你的评论..."></textarea>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <input type="text" class="px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64" placeholder="你的昵称">
+                                <input type="email" class="px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64" placeholder="你的邮箱">
+                            </div>
+                            <button type="submit" class="px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/80 transition-colors">
+                                发表评论
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- 评论列表 -->
+                <div class="space-y-6">
+                    <!-- 评论1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-start mb-4">
+                            <img src="https://picsum.photos/seed/user3/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="flex items-center">
+                                    <h4 class="font-bold mr-2">王五</h4>
+                                    <span class="text-neutral-500 text-sm">2025-08-26</span>
+                                </div>
+                                <p class="text-neutral-700 mt-2">非常实用的性能优化指南！我最近也在做一个项目的性能优化，学到了很多东西。特别是图片优化那部分，确实是网站性能的关键。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o mr-1"></i> 点赞 (15)
+                            </button>
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-reply mr-1"></i> 回复
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 评论2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-start mb-4">
+                            <img src="https://picsum.photos/seed/user4/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="flex items-center">
+                                    <h4 class="font-bold mr-2">赵六</h4>
+                                    <span class="text-neutral-500 text-sm">2025-08-27</span>
+                                </div>
+                                <p class="text-neutral-700 mt-2">关于HTTP/2和HTTP/3的性能优势，能否详细解释一下？我对这方面的知识还不太了解。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o mr-1"></i> 点赞 (8)
+                            </button>
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-reply mr-1"></i> 回复
+                            </button>
+                        </div>
+                        
+                        <!-- 回复 -->
+                        <div class="mt-4 pl-6 border-l-2 border-neutral-200">
+                            <div class="flex items-start mb-4">
+                                <img src="https://picsum.photos/seed/author/40/40" alt="作者头像" class="w-8 h-8 rounded-full mr-2">
+                                <div>
+                                    <div class="flex items-center">
+                                        <h4 class="font-bold mr-2">miemie <span class="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded">作者</span></h4>
+                                        <span class="text-neutral-500 text-sm">2025-08-28</span>
+                                    </div>
+                                    <p class="text-neutral-700 mt-2">当然可以！HTTP/2相比HTTP/1.1的主要优势有：多路复用（多个请求可以通过一个TCP连接并行发送）、头部压缩（减小请求头的大小）、二进制分帧（更高效的数据传输）、服务器推送（服务器可以主动推送资源给客户端）。HTTP/3则基于QUIC协议，解决了TCP队头阻塞的问题，进一步提高了性能。如果感兴趣的话，我可以专门写一篇文章详细介绍。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fa fa-heart-o mr-1"></i> 点赞 (5)
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fa fa-reply mr-1"></i> 回复
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 加载更多评论 -->
+                <div class="text-center mt-8">
+                    <button class="px-6 py-2 bg-white border border-neutral-300 rounded-lg text-neutral-700 font-medium hover:bg-neutral-50 transition-colors">
+                        加载更多评论
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 相关推荐 -->
+    <section class="bg-neutral-50 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-serif font-bold text-neutral-900 mb-8">相关推荐</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 推荐文章1 -->
+                <a href="article3.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post3/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">《代码整洁之道》读后感</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">阅读《代码整洁之道》让我对编程有了新的认识。本文总结了书中的核心观点，并结合自己的编程经验，探讨如何写出高质量、易维护的代码。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-08-18</span>
+                    </div>
+                </a>
+                
+                <!-- 推荐文章2 -->
+                <a href="article1.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post1/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">我的编程学习之路</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">从零基础到成为一名程序员，这条路充满了挑战与乐趣。本文记录了我的学习历程、遇到的困难以及收获的经验。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-09-01</span>
+                    </div>
+                </a>
+                
+                <!-- 推荐文章3 -->
+                <a href="article4.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post4/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">如何高效学习新技术</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">在技术快速发展的今天，如何高效地学习新技术成为了每个开发者必须面对的问题。本文分享我在学习新技术过程中总结的一些方法和技巧。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-08-10</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-neutral-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="h-10 w-10 rounded-full bg-gradient-custom flex items-center justify-center text-white font-serif font-bold text-xl">
+                            =,=
+                        </div>
+                        <span class="text-xl font-serif font-bold">miemie的博客</span>
+                    </div>
+                    <p class="text-neutral-400 mb-6">
+                        记录生活的点滴，分享学习的心得，探索技术的奥秘
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="../index.html" class="text-neutral-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="../articles.html" class="text-neutral-400 hover:text-white transition-colors">文章</a></li>
+                        <li><a href="../categories.html" class="text-neutral-400 hover:text-white transition-colors">分类</a></li>
+                        <li><a href="../tags.html" class="text-neutral-400 hover:text-white transition-colors">标签</a></li>
+                        <li><a href="../about.html" class="text-neutral-400 hover:text-white transition-colors">关于我</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">热门分类</h3>
+                    <ul class="space-y-3">
+                        <li><a href="../category1.html" class="text-neutral-400 hover:text-white transition-colors">技术分享 (24)</a></li>
+                        <li><a href="../category2.html" class="text-neutral-400 hover:text-white transition-colors">读书笔记 (18)</a></li>
+                        <li><a href="../category3.html" class="text-neutral-400 hover:text-white transition-colors">生活随笔 (32)</a></li>
+                        <li><a href="../category4.html" class="text-neutral-400 hover:text-white transition-colors">学习方法 (15)</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">订阅博客</h3>
+                    <p class="text-neutral-400 mb-4">
+                        输入您的邮箱，订阅我的博客更新
+                    </p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 bg-neutral-800 text-white rounded-l-full focus:outline-none focus:ring-2 focus:ring-primary w-full">
+                            <button type="submit" class="px-4 py-2 bg-primary text-white rounded-r-full hover:bg-primary/80 transition-colors">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="text-neutral-500 text-sm">
+                        我们尊重您的隐私，绝不会泄露您的信息
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-neutral-500 text-sm mb-4 md:mb-0">
+                        &copy; 2025 miemie的博客. 保留所有权利.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="../privacy.html" class="text-neutral-500 text-sm hover:text-neutral-400 transition-colors">隐私政策</a>
+                        <a href="../terms.html" class="text-neutral-500 text-sm hover:text-neutral-400 transition-colors">使用条款</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/80">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- 引入自定义JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

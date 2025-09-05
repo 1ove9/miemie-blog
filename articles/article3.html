@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java异常处理完全指南：从基础到实践 - miemie的个人博客</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Google字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5', // 深紫色作为主色调
+                        secondary: '#EC4899', // 粉色作为辅助色
+                        neutral: {
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            800: '#1F2937',
+                            900: '#111827'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-custom {
+                background-image: linear-gradient(135deg, #4F46E5 0%, #EC4899 100%);
+            }
+        }
+    </style>
+    <!-- 引入自定义CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="font-sans bg-neutral-100 text-neutral-800">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-center">
+            <img src="/images/sheep-tag.svg" alt="绵羊标签" class="w-16 h-16">
+        </div>
+        <div class="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="../index.html" class="flex items-center space-x-2">
+                <div class="h-10 w-10 rounded-full bg-gradient-custom flex items-center justify-center text-white font-serif font-bold text-xl">
+                    =,=
+                </div>
+                <span class="text-xl md:text-2xl font-serif font-bold text-neutral-900">miemie的博客</span>
+            </a>
+            
+            <!-- 桌面导航菜单 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="../index.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">首页</a>
+                <a href="../articles.html" class="text-primary font-medium hover:text-primary/80 transition-colors">文章</a>
+                <a href="../categories.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">分类</a>
+                <a href="../about.html" class="text-neutral-800 font-medium hover:text-primary transition-colors">关于我</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-button" class="md:hidden text-neutral-800 hover:text-primary">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-200">
+            <div class="container mx-auto px-4 py-2">
+                <a href="../index.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">首页</a>
+                <a href="../articles.html" class="block py-3 text-primary font-medium">文章</a>
+                <a href="../categories.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">分类</a>
+                <a href="../about.html" class="block py-3 text-neutral-800 font-medium hover:text-primary">关于我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 文章内容区域 -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- 文章头部信息 -->
+            <div class="mb-10">
+                <div class="flex items-center space-x-2 mb-3">
+                    <span class="px-3 py-1 bg-secondary/10 text-secondary text-xs font-medium rounded-full">Java基础</span>
+                    <span class="text-neutral-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2025-08-18</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-serif font-bold text-neutral-900 mb-6">Java异常处理完全指南：从基础到实践</h1>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/seed/author/40/40" alt="作者头像" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <p class="font-medium text-neutral-900">miemie</p>
+                            <p class="text-sm text-neutral-500">后端开发者 | 技术爱好者</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-heart-o text-xl"></i>
+                        </button>
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-bookmark-o text-xl"></i>
+                        </button>
+                        <button class="text-neutral-500 hover:text-primary transition-colors">
+                            <i class="fa fa-share-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 文章封面图 -->
+            <div class="mb-10">
+                <img src="https://picsum.photos/seed/post3/1200/600" alt="文章封面图" class="w-full h-auto rounded-xl shadow-md">
+            </div>
+            
+            <!-- 文章正文 -->
+            <article class="prose prose-lg max-w-none mb-12 text-neutral-800 article-content">
+                <p>异常处理是Java程序设计中保证代码健壮性和可靠性的核心机制。本文将系统讲解Java异常处理的基础知识、最佳实践和常见陷阱，帮助你编写更稳定、更易于维护的后端代码。无论是处理运行时错误还是设计自定义异常，这些知识都是Java开发者必备技能。</p>
+                
+                <h2>一、异常处理的基本概念</h2>
+                <p>异常是程序运行过程中发生的意外事件，它中断了正常的指令流。Java通过异常处理机制提供了一种结构化的方式来处理这些意外情况。</p>
+                
+                <h3>1. 异常的分类</h3>
+                <p>Java异常体系主要分为三大类：</p>
+                <ul>
+                    <li><strong>Checked Exception（受检异常）</strong>：编译时必须处理的异常，如IOException、SQLException</li>
+                    <li><strong>Unchecked Exception（非受检异常）</strong>：运行时异常，如NullPointerException、ArrayIndexOutOfBoundsException</li>
+                    <li><strong>Error（错误）</strong>：系统级错误，如OutOfMemoryError，通常不需要程序处理</li>
+                </ul>
+                
+                <pre class="bg-neutral-100 p-4 rounded-md overflow-x-auto mb-4"><code>// 异常体系结构
+Throwable
+├─ Error
+│  ├─ OutOfMemoryError
+│  └─ StackOverflowError
+└─ Exception
+   ├─ RuntimeException (Unchecked)
+   │  ├─ NullPointerException
+   │  └─ IndexOutOfBoundsException
+   └─ IOException (Checked)
+      ├─ FileNotFoundException
+      └─ IOException</code></pre>
+                
+                <blockquote class="italic border-l-4 border-primary pl-4">
+                    混乱的代码就像是一个垃圾场，如果你不在每次使用后清理，它就会变得越来越混乱，最终无法使用。
+                </blockquote>
+                
+                <h2>二、代码整洁的原则</h2>
+                
+                <h3>1. 命名规范</h3>
+                <p>命名是代码的灵魂。一个好的命名应该能够清晰地表达变量、函数或类的用途，让读者能够一眼就明白其含义。</p>
+                
+                <h4>（1）使用有意义的名称</h4>
+                <p>变量、函数和类的名称应该能够清晰地表达它们的用途。避免使用缩写、拼音或无意义的名称。</p>
+                
+                <pre><code>// 不好的命名
+let d = 30; // 什么是d？天数？度数？距离？
+
+// 好的命名
+let daysSinceLastUpdate = 30;</code></pre>
+                
+                <h4>（2）使用搜索友好的名称</h4>
+                <p>避免使用单字母变量名，因为它们很难在代码库中搜索。使用更长、更具描述性的名称，可以提高代码的可读性和可维护性。</p>
+                
+                <pre><code>// 不好的命名
+for (let i = 0; i < 10; i++) {
+    // ...
+}
+
+// 好的命名
+for (let index = 0; index < 10; index++) {
+    // ...
+}</code></pre>
+                
+                <h4>（3）类名和函数名</h4>
+                <p>类名应该使用名词或名词短语，如<code>User</code>、<code>OrderProcessor</code>。函数名应该使用动词或动词短语，如<code>saveUser</code>、<code>calculateTotal</code>。</p>
+                
+                <pre><code>// 类名使用名词
+class User {
+    // 函数名使用动词
+    save() {
+        // ...
+    }
+}</code></pre>
+                
+                <h3>2. 函数设计</h3>
+                <p>函数是代码的基本构建块。一个好的函数应该小而专注，只做一件事情。</p>
+                
+                <h4>（1）函数要小</h4>
+                <p>函数的长度应该尽可能短，最好不要超过20行。短小的函数更容易理解和测试。</p>
+                
+                <h4>（2）函数只做一件事</h4>
+                <p>函数应该只做一件事，并且把它做好。判断一个函数是否只做一件事的方法是：如果函数中还能提取出另一个函数，且这个函数的名称不是当前函数名称的简单重复，那么这个函数就做了不止一件事。</p>
+                
+                <pre><code>// 不好的函数
+function processOrder(order) {
+    // 验证订单
+    if (!order || !order.items || order.items.length === 0) {
+        throw new Error('Invalid order');
+    }
+    
+    // 计算总价
+    let total = 0;
+    for (let item of order.items) {
+        total += item.price * item.quantity;
+    }
+    
+    // 保存订单
+    database.save(order);
+    
+    return total;
+}
+
+// 好的函数拆分
+function validateOrder(order) {
+    if (!order || !order.items || order.items.length === 0) {
+        throw new Error('Invalid order');
+    }
+}
+
+function calculateOrderTotal(order) {
+    let total = 0;
+    for (let item of order.items) {
+        total += item.price * item.quantity;
+    }
+    return total;
+}
+
+function saveOrder(order) {
+    database.save(order);
+}
+
+function processOrder(order) {
+    validateOrder(order);
+    let total = calculateOrderTotal(order);
+    saveOrder(order);
+    return total;
+}</code></pre>
+                
+                <h4>（3）函数参数越少越好</h4>
+                <p>函数的参数数量应该尽可能少，最好是0个，其次是1个，然后是2个，超过3个就应该考虑是否可以重构。参数过多会增加函数的复杂度，降低可读性和可测试性。</p>
+                
+                <pre><code>// 不好的函数（参数过多）
+function createUser(name, email, password, role, status) {
+    // ...
+}
+
+// 好的函数（使用对象作为参数）
+function createUser(userData) {
+    const { name, email, password, role, status } = userData;
+    // ...
+}</code></pre>
+                
+                <h4>（4）避免副作用</h4>
+                <p>函数不应该修改外部变量或状态，这种行为称为副作用。副作用会使函数变得难以理解和测试，应该尽量避免。</p>
+                
+                <pre><code>// 有副作用的函数
+let globalCounter = 0;
+
+function incrementCounter() {
+    globalCounter++;
+    return globalCounter;
+}
+
+// 无副作用的函数
+function increment(num) {
+    return num + 1;
+}</code></pre>
+                
+                <h3>3. 代码格式</h3>
+                <p>代码格式虽然不影响程序的功能，但它对代码的可读性和可维护性有很大的影响。一个团队应该遵循统一的代码格式规范。</p>
+                
+                <h4>（1）缩进和空格</h4>
+                <p>使用一致的缩进和空格，可以使代码结构更加清晰。大多数编程语言推荐使用2个或4个空格进行缩进。</p>
+                
+                <h4>（2）行长度</h4>
+                <p>每行代码的长度应该控制在一定范围内，通常是80或100个字符。过长的代码行需要滚动才能查看，会降低可读性。</p>
+                
+                <h4>（3）空行</h4>
+                <p>使用空行来分隔不同的逻辑块，可以使代码结构更加清晰。在函数之间、类的不同部分之间，都应该使用空行分隔。</p>
+                
+                <h4>（4）大括号的位置</h4>
+                <p>在同一个项目中，大括号的位置应该保持一致。有些团队喜欢将大括号放在行尾，有些团队喜欢将大括号放在新的一行。</p>
+                
+                <pre><code>// 风格1：大括号在行尾
+function example() {
+    // ...
+}
+
+// 风格2：大括号在新的一行
+function example()
+{
+    // ...
+}</code></pre>
+                
+                <h3>4. 注释</h3>
+                <p>注释是代码的补充，应该用来解释代码为什么这样做，而不是代码做了什么。好的代码本身就是自解释的，应该尽量减少不必要的注释。</p>
+                
+                <h4>（1）避免多余的注释</h4>
+                <p>如果代码本身已经很清晰，就不需要再添加注释。多余的注释只会增加维护成本。</p>
+                
+                <pre><code>// 不好的注释（多余的）
+// 计算总价
+let total = 0;
+for (let item of items) {
+    // 累加每个商品的价格乘以数量
+    total += item.price * item.quantity;
+}
+
+// 好的代码（自解释）
+let totalPrice = calculateTotalPrice(items);</code></pre>
+                
+                <h4>（2）解释性注释</h4>
+                <p>对于复杂的算法或业务逻辑，应该添加注释来解释为什么这样做，以及算法的原理。</p>
+                
+                <pre><code>// 使用二分查找算法查找目标值
+// 时间复杂度：O(log n)
+function binarySearch(array, target) {
+    let left = 0;
+    let right = array.length - 1;
+    
+    while (left <= right) {
+        const mid = Math.floor((left + right) / 2);
+        
+        if (array[mid] === target) {
+            return mid;
+        } else if (array[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+    
+    return -1;
+}</code></pre>
+                
+                <h4>（3）警告性注释</h4>
+                <p>对于有潜在问题的代码，应该添加警告性注释，提醒其他开发者注意。</p>
+                
+                <pre><code>// 注意：这个函数依赖于外部状态，修改时请小心
+function updateStatistics() {
+    // ...
+}</code></pre>
+                
+                <h3>5. 错误处理</h3>
+                <p>错误处理是代码的重要组成部分。一个好的错误处理机制应该能够清晰地表达错误的原因，并提供足够的上下文信息。</p>
+                
+                <h4>（1）使用异常而不是返回错误码</h4>
+                <p>使用异常来处理错误，可以使代码更加清晰，避免错误码在函数之间传递的复杂性。</p>
+                
+                <pre><code>// 不好的方式：返回错误码
+function divide(a, b) {
+    if (b === 0) {
+        return { success: false, error: 'Division by zero' };
+    }
+    return { success: true, result: a / b };
+}
+
+// 调用者需要检查返回值
+const result = divide(10, 0);
+if (!result.success) {
+    console.error(result.error);
+} else {
+    console.log(result.result);
+}
+
+// 好的方式：抛出异常
+function divide(a, b) {
+    if (b === 0) {
+        throw new Error('Division by zero');
+    }
+    return a / b;
+}
+
+// 调用者使用try-catch
+try {
+    const result = divide(10, 0);
+    console.log(result);
+} catch (error) {
+    console.error(error.message);
+}</code></pre>
+                
+                <h4>（2）异常应该包含足够的上下文信息</h4>
+                <p>异常消息应该清晰地表达错误的原因，并提供足够的上下文信息，以便开发者能够快速定位和解决问题。</p>
+                
+                <pre><code>// 不好的异常消息
+if (!user) {
+    throw new Error('Not found');
+}
+
+// 好的异常消息
+if (!user) {
+    throw new Error(`User with ID ${userId} not found`);
+}</code></pre>
+                
+                <h2>三、代码重构</h2>
+                <p>代码重构是保持代码整洁的重要手段。重构是指在不改变代码功能的情况下，优化代码结构，提高代码的可读性和可维护性。</p>
+                
+                <h3>1. 重构的时机</h3>
+                <p>当你发现以下情况时，就应该考虑重构代码：</p>
+                
+                <ul>
+                    <li>代码变得难以理解或维护</li>
+                    <li>函数变得太长或做了太多事情</li>
+                    <li>代码中存在大量重复</li>
+                    <li>添加新功能变得困难</li>
+                    <li>测试变得困难</li>
+                </ul>
+                
+                <h3>2. 常见的重构技巧</h3>
+                
+                <h4>（1）提取函数</h4>
+                <p>将一段复杂的代码提取到一个新的函数中，使原函数更加简洁和清晰。</p>
+                
+                <h4>（2）内联函数</h4>
+                <p>如果一个函数非常简单，并且只在一个地方被调用，可以考虑将其内联到调用处，减少函数调用的开销。</p>
+                
+                <h4>（3）重命名变量和函数</h4>
+                <p>使用更有意义的名称来命名变量和函数，提高代码的可读性。</p>
+                
+                <h4>（4）移动函数和变量</h4>
+                <p>将函数和变量移动到更合适的位置，使代码结构更加清晰。</p>
+                
+                <h4>（5）消除重复代码</h4>
+                <p>将重复的代码提取到一个公共的函数或类中，减少代码量，提高可维护性。</p>
+                
+                <h3>3. 重构的注意事项</h3>
+                <ul>
+                    <li>在重构之前，确保有足够的测试用例，以验证重构不会改变代码的功能。</li>
+                    <li>重构应该小步进行，每次只做一个小的改动，然后运行测试，确保一切正常。</li>
+                    <li>在重构过程中，保持代码的功能不变。</li>
+                    <li>重构完成后，运行所有测试，确保没有引入新的bug。</li>
+                </ul>
+                
+                <h2>四、在实际项目中的应用</h2>
+                <p>在读完《代码整洁之道》后，我开始在实际项目中应用这些原则，并取得了显著的效果。</p>
+                
+                <h3>1. 制定代码规范</h3>
+                <p>我和团队成员一起制定了详细的代码规范，包括命名规范、代码格式、注释规范等。我们使用ESLint和Prettier等工具来自动检查和格式化代码，确保代码风格的一致性。</p>
+                
+                <h3>2. 代码审查</h3>
+                <p>我们建立了代码审查机制，每次代码提交都需要经过至少一名团队成员的审查。在代码审查过程中，我们不仅检查代码的正确性，还检查代码的整洁性和可读性。</p>
+                
+                <h3>3. 持续重构</h3>
+                <p>我们将重构作为日常开发的一部分，而不是等到代码变得不可维护时才进行重构。每次添加新功能或修复bug时，我们都会顺便重构相关的代码，保持代码的整洁。</p>
+                
+                <h3>4. 代码质量工具</h3>
+                <p>我们使用各种代码质量工具来帮助我们发现和修复代码中的问题，如SonarQube、CodeClimate等。这些工具可以自动检查代码中的潜在问题，并提供改进建议。</p>
+                
+                <h3>5. 效果和收获</h3>
+                <p>通过应用《代码整洁之道》中的原则，我们的项目代码质量得到了显著提高：</p>
+                
+                <ul>
+                    <li>代码的可读性和可维护性大大提高</li>
+                    <li>团队成员之间的沟通成本降低</li>
+                    <li>bug数量减少</li>
+                    <li>开发效率提高</li>
+                    <li>新成员更容易上手项目</li>
+                </ul>
+                
+                <h2>五、总结与反思</h2>
+                <p>《代码整洁之道》是一本非常值得一读的书籍，它不仅教会了我如何编写整洁的代码，更重要的是，它改变了我对编程的理解和态度。</p>
+                
+                <p>编写整洁的代码不是一蹴而就的事情，它需要持续的学习和实践。在这个过程中，我们需要不断地反思自己的代码，寻找改进的空间。</p>
+                
+                <p>同时，我们也需要认识到，代码整洁并不是终极目标，它只是实现软件质量的手段之一。在实际开发中，我们需要在代码整洁、开发效率、功能实现等多个方面进行平衡。</p>
+                
+                <blockquote class="italic border-l-4 border-primary pl-4">
+                    整洁的代码是一种实践，而不是一个状态。它需要我们不断地努力和追求。
+                </blockquote>
+                
+                <p>最后，我想引用书中的一句话来结束这篇文章："编写整洁代码的关键在于热爱你所做的事情，并不断追求卓越。"希望每一位开发者都能写出整洁、优雅、高效的代码！</p>
+            </article>
+            
+            <!-- 文章标签 -->
+            <div class="mb-12">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-neutral-600">标签：</span>
+                    <a href="../tag1.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        读书笔记
+                    </a>
+                    <a href="../tag2.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        代码整洁
+                    </a>
+                    <a href="../tag3.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        编程习惯
+                    </a>
+                    <a href="../tag4.html" class="px-3 py-1 bg-white rounded-full shadow-sm text-neutral-700 hover:text-primary">
+                        软件开发
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 文章导航 -->
+            <div class="mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="article4.html" class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex items-center">
+                        <i class="fa fa-angle-left text-xl text-neutral-400 mr-3"></i>
+                        <div>
+                            <p class="text-sm text-neutral-500">上一篇</p>
+                            <p class="font-medium text-neutral-800">如何高效学习新技术</p>
+                        </div>
+                    </a>
+                    <a href="article2.html" class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex items-center justify-end">
+                        <div class="text-right">
+                            <p class="text-sm text-neutral-500">下一篇</p>
+                            <p class="font-medium text-neutral-800">后端性能优化实战</p>
+                        </div>
+                        <i class="fa fa-angle-right text-xl text-neutral-400 ml-3"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 作者信息 -->
+            <div class="mb-12 bg-white p-6 rounded-xl shadow-md">
+                <div class="flex flex-col md:flex-row items-center md:items-start">
+                    <img src="https://picsum.photos/seed/author/80/80" alt="作者头像" class="w-20 h-20 rounded-full mr-4 mb-4 md:mb-0">
+                    <div>
+                        <h3 class="text-xl font-serif font-bold mb-2">miemie</h3>
+                        <p class="text-neutral-600 mb-4">后端开发者 | 技术爱好者 | 终身学习者</p>
+                        <p class="text-neutral-700 mb-4">热爱编程和分享，热衷于探索新技术，解决实际问题，并将经验和思考记录下来分享给大家。</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-github"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weibo"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 评论区 -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-serif font-bold text-neutral-900 mb-6">评论区</h2>
+                
+                <!-- 评论输入框 -->
+                <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+                    <h3 class="text-lg font-bold mb-4">发表评论</h3>
+                    <form>
+                        <div class="mb-4">
+                            <textarea class="w-full p-4 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" rows="4" placeholder="写下你的评论..."></textarea>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <input type="text" class="px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64" placeholder="你的昵称">
+                                <input type="email" class="px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64" placeholder="你的邮箱">
+                            </div>
+                            <button type="submit" class="px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/80 transition-colors">
+                                发表评论
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- 评论列表 -->
+                <div class="space-y-6">
+                    <!-- 评论1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-start mb-4">
+                            <img src="https://picsum.photos/seed/user1/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="flex items-center">
+                                    <h4 class="font-bold mr-2">张三</h4>
+                                    <span class="text-neutral-500 text-sm">2025-08-19</span>
+                                </div>
+                                <p class="text-neutral-700 mt-2">非常棒的读后感！我也读过《代码整洁之道》这本书，受益匪浅。特别是关于函数设计和命名规范的部分，对我影响很大。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o mr-1"></i> 点赞 (23)
+                            </button>
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-reply mr-1"></i> 回复
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 评论2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-start mb-4">
+                            <img src="https://picsum.photos/seed/user2/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="flex items-center">
+                                    <h4 class="font-bold mr-2">李四</h4>
+                                    <span class="text-neutral-500 text-sm">2025-08-20</span>
+                                </div>
+                                <p class="text-neutral-700 mt-2">在实际项目中如何平衡代码整洁和开发效率？有时候为了赶进度，不得不写一些不太整洁的代码。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-heart-o mr-1"></i> 点赞 (17)
+                            </button>
+                            <button class="hover:text-primary transition-colors">
+                                <i class="fa fa-reply mr-1"></i> 回复
+                            </button>
+                        </div>
+                        
+                        <!-- 回复 -->
+                        <div class="mt-4 pl-6 border-l-2 border-neutral-200">
+                            <div class="flex items-start mb-4">
+                                <img src="https://picsum.photos/seed/author/40/40" alt="作者头像" class="w-8 h-8 rounded-full mr-2">
+                                <div>
+                                    <div class="flex items-center">
+                                        <h4 class="font-bold mr-2">miemie <span class="px-2 py-0.5 bg-primary/10 text-primary text-xs rounded">作者</span></h4>
+                                        <span class="text-neutral-500 text-sm">2025-08-21</span>
+                                    </div>
+                                    <p class="text-neutral-700 mt-2">这是一个很好的问题。我认为在实际项目中，确实需要在代码整洁和开发效率之间找到平衡。我的建议是：首先，对于核心业务逻辑和经常变动的代码，应该尽可能保持整洁；对于临时的、一次性的代码，可以适当降低要求。其次，可以采用"先完成，后优化"的策略，在赶进度的时候先实现功能，然后在有空的时候再重构代码。最后，建立良好的代码审查机制，确保团队成员都遵循相同的代码规范。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fa fa-heart-o mr-1"></i> 点赞 (12)
+                                </button>
+                                <button class="hover:text-primary transition-colors">
+                                    <i class="fa fa-reply mr-1"></i> 回复
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 加载更多评论 -->
+                <div class="text-center mt-8">
+                    <button class="px-6 py-2 bg-white border border-neutral-300 rounded-lg text-neutral-700 font-medium hover:bg-neutral-50 transition-colors">
+                        加载更多评论
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 相关推荐 -->
+    <section class="bg-neutral-50 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-serif font-bold text-neutral-900 mb-8">相关推荐</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 推荐文章1 -->
+                <a href="article4.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post4/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">如何高效学习新技术</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">在技术快速发展的今天，如何高效地学习新技术成为了每个开发者必须面对的问题。本文分享我在学习新技术过程中总结的一些方法和技巧。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-08-10</span>
+                    </div>
+                </a>
+                
+                <!-- 推荐文章2 -->
+                <a href="article2.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post2/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">后端性能优化实战</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">在当今快节奏的互联网时代，网站性能直接影响用户体验和SEO排名。本文分享我在实际项目中使用的后端性能优化技巧和最佳实践。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-08-25</span>
+                    </div>
+                </a>
+                
+                <!-- 推荐文章3 -->
+                <a href="article1.html" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-40 overflow-hidden">
+                        <img src="https://picsum.photos/seed/post1/600/400" alt="文章图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2 hover:text-primary transition-colors">我的编程学习之路</h3>
+                        <p class="text-neutral-500 text-sm mb-3 line-clamp-2">从零基础到成为一名程序员，这条路充满了挑战与乐趣。本文记录了我的学习历程、遇到的困难以及收获的经验。</p>
+                        <span class="text-xs text-neutral-500"><i class="fa fa-calendar-o mr-1"></i> 2025-09-01</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-neutral-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="h-10 w-10 rounded-full bg-gradient-custom flex items-center justify-center text-white font-serif font-bold text-xl">
+                            =,=
+                        </div>
+                        <span class="text-xl font-serif font-bold">miemie's blog</span>
+                    </div>
+                    <p class="text-neutral-400 mb-6">
+                        Trying to be better
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="../index.html" class="text-neutral-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="../articles.html" class="text-neutral-400 hover:text-white transition-colors">文章</a></li>
+                        <li><a href="../categories.html" class="text-neutral-400 hover:text-white transition-colors">分类</a></li>
+                        <li><a href="../tags.html" class="text-neutral-400 hover:text-white transition-colors">标签</a></li>
+                        <li><a href="../about.html" class="text-neutral-400 hover:text-white transition-colors">关于我</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">热门分类</h3>
+                    <ul class="space-y-3">
+                        <li><a href="../category1.html" class="text-neutral-400 hover:text-white transition-colors">技术分享 (24)</a></li>
+                        <li><a href="../category2.html" class="text-neutral-400 hover:text-white transition-colors">读书笔记 (18)</a></li>
+                        <li><a href="../category3.html" class="text-neutral-400 hover:text-white transition-colors">生活随笔 (32)</a></li>
+                        <li><a href="../category4.html" class="text-neutral-400 hover:text-white transition-colors">学习方法 (15)</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">订阅博客</h3>
+                    <p class="text-neutral-400 mb-4">
+                        输入您的邮箱，订阅我的博客更新
+                    </p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 bg-neutral-800 text-white rounded-l-full focus:outline-none focus:ring-2 focus:ring-primary w-full">
+                            <button type="submit" class="px-4 py-2 bg-primary text-white rounded-r-full hover:bg-primary/80 transition-colors">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="text-neutral-500 text-sm">
+                        我们尊重您的隐私，绝不会泄露您的信息
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-neutral-500 text-sm mb-4 md:mb-0">
+                        &copy; 2025 miemie的博客. 保留所有权利.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="../privacy.html" class="text-neutral-500 text-sm hover:text-neutral-400 transition-colors">隐私政策</a>
+                        <a href="../terms.html" class="text-neutral-500 text-sm hover:text-neutral-400 transition-colors">使用条款</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/80">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- 引入自定义JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>
